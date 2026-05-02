@@ -1,0 +1,540 @@
+<html class="dark" lang="en"><head></head><body class="antialiased font-body-md text-on-background relative min-h-screen">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KREZ PRO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700;900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#322e3d",
+                        "on-primary": "#402d00",
+                        "on-background": "#e6dff3",
+                        "on-secondary-fixed": "#2a1800",
+                        "on-tertiary-container": "#555357",
+                        "error-container": "#93000a",
+                        "surface-dim": "#14121f",
+                        "on-tertiary-fixed-variant": "#48464a",
+                        "surface": "#14121f",
+                        "surface-container-lowest": "#0f0c19",
+                        "on-tertiary-fixed": "#1c1b1e",
+                        "surface-variant": "#363341",
+                        "on-surface": "#e6dff3",
+                        "surface-container-low": "#1d1a27",
+                        "surface-tint": "#f7be2b",
+                        "on-primary-fixed-variant": "#5b4300",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#643f00",
+                        "surface-bright": "#3b3746",
+                        "on-primary-container": "#6c4f00",
+                        "inverse-primary": "#795900",
+                        "tertiary-fixed": "#e6e1e5",
+                        "surface-container": "#211e2b",
+                        "on-primary-fixed": "#261a00",
+                        "on-secondary-container": "#f2b86a",
+                        "on-tertiary": "#313033",
+                        "on-error-container": "#ffdad6",
+                        "background": "#14121f",
+                        "secondary-container": "#704700",
+                        "primary": "#ffe1a8",
+                        "surface-container-highest": "#363341",
+                        "outline-variant": "#4f4633",
+                        "outline": "#9c8f79",
+                        "tertiary": "#e8e3e8",
+                        "surface-container-high": "#2b2836",
+                        "inverse-surface": "#e6dff3",
+                        "primary-fixed-dim": "#f7be2b",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#c9c5c9",
+                        "secondary-fixed-dim": "#f6bc6e",
+                        "on-surface-variant": "#d3c5ad",
+                        "tertiary-container": "#ccc7cc",
+                        "primary-container": "#fac02e",
+                        "secondary-fixed": "#ffddb5",
+                        "on-secondary": "#462b00",
+                        "secondary": "#f6bc6e",
+                        "primary-fixed": "#ffdf9f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-margin": "32px",
+                        "gutter": "16px",
+                        "panel-padding": "24px",
+                        "element-gap": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h2": ["Space Grotesk"],
+                        "h3": ["Space Grotesk"],
+                        "h1": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h3": ["18px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "h1": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0C0B0E; color: #e6dff3; overflow-x: hidden; }
+        .bg-grid-overlay {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(250, 192, 46, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(250, 192, 46, 0.03) 1px, transparent 1px);
+        }
+        .btn-gold {
+            position: relative;
+            border: 1px solid #FAC02E;
+            box-shadow: 0 0 15px rgba(250, 192, 46, 0.15);
+            transition: all 0.3s ease;
+        }
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: #FAC02E;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 25px rgba(250, 192, 46, 0.3);
+            background-color: rgba(250, 192, 46, 0.05);
+        }
+        .section-header-accent {
+            display: inline-block;
+            width: 3px;
+            height: 16px;
+            background-color: #FAC02E;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(8, 7, 16, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(132, 127, 144, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: rgba(250, 192, 46, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1), 0 0 20px rgba(250, 192, 46, 0.05);
+            transform: translateY(-2px);
+        }
+        .tool-chip {
+            background: rgba(8, 7, 16, 0.8);
+            border: 1px solid rgba(132, 127, 144, 0.2);
+            transition: all 0.2s ease;
+        }
+        .tool-chip:hover {
+            color: #FAC02E;
+            border-color: rgba(250, 192, 46, 0.3);
+        }
+    </style>
+<!-- Background Grid -->
+<div class="fixed inset-0 pointer-events-none bg-grid-overlay z-[-1]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b border-[#847F90]/10 bg-[#0C0B0E]/80 backdrop-blur-xl shadow-[0_0_20px_rgba(250,192,46,0.05)]">
+<div class="flex justify-between items-center px-4 md:px-8 h-20 max-w-[1440px] mx-auto">
+<div class="text-2xl font-black tracking-tighter text-[#FAC02E]">KREZ PRO</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-['Space_Grotesk'] tracking-tight uppercase text-sm font-bold text-[#847F90] hover:text-[#FAC02E] transition-colors cursor-pointer hover:opacity-80 transition-opacity" href="#features">Features</a>
+<a class="font-['Space_Grotesk'] tracking-tight uppercase text-sm font-bold text-[#847F90] hover:text-[#FAC02E] transition-colors cursor-pointer hover:opacity-80 transition-opacity" href="#how-it-works">How it Works</a>
+<a class="font-['Space_Grotesk'] tracking-tight uppercase text-sm font-bold text-[#847F90] hover:text-[#FAC02E] transition-colors cursor-pointer hover:opacity-80 transition-opacity" href="#why-krez">Why KREZ</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="font-['Space_Grotesk'] tracking-tight uppercase text-sm font-bold text-[#FAC02E] border-b-2 border-[#FAC02E] pb-1 hidden md:inline-block">PRO</span>
+<a class="font-['Space_Grotesk'] tracking-tight uppercase text-sm font-bold btn-gold text-[#FAC02E] px-4 md:px-6 py-2 rounded-none bg-transparent active:scale-95 transition-transform duration-150 inline-block" href="https://drive.google.com/file/d/19TM4_GVlZlwLpHta-jI2qcp8LPefHtKH/view?usp=drivesdk" rel="noopener noreferrer" target="_blank">Download</a>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative pt-24 md:pt-32 pb-16 md:pb-24 px-6 md:px-container-margin max-w-[1440px] mx-auto min-h-[auto] lg:min-h-[921px] flex items-center">
+<div class="absolute top-0 left-0 right-0 h-[3px] bg-[#FAC02E]"></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
+<div class="space-y-6 md:space-y-8 z-10 text-center lg:text-left">
+<div class="inline-flex items-center gap-3 justify-center lg:justify-start w-full">
+<h1 class="font-h1 text-4xl md:text-h1 text-on-background m-0">KREZ</h1>
+<span class="bg-[#FAC02E] text-[#0C0B0E] font-label-caps text-label-caps px-2 py-1 rounded-sm tracking-widest font-bold">PRO</span>
+</div>
+<p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-xl mx-auto lg:mx-0">
+                        The ultimate After Effects panel for motion designers. Every tool you reach for — in one place.
+                    </p>
+<div class="pt-2 md:pt-4">
+<a class="btn-gold bg-transparent text-[#FAC02E] font-label-caps text-label-caps px-6 md:px-8 py-3 md:py-4 uppercase tracking-widest w-full md:w-auto inline-block text-center" href="https://drive.google.com/file/d/19TM4_GVlZlwLpHta-jI2qcp8LPefHtKH/view?usp=drivesdk" rel="noopener noreferrer" target="_blank">Get KREZ PRO</a>
+</div>
+</div>
+<div class="relative flex justify-center lg:justify-end items-center z-10 mt-8 lg:mt-0">
+<div class="absolute inset-0 bg-primary-container/5 blur-[80px] lg:blur-[100px] rounded-full"></div>
+<div class="glass-panel p-4 rounded-lg shadow-2xl relative w-full max-w-[320px] md:max-w-md rotate-0 lg:rotate-[-2deg] hover:rotate-0 transition-transform duration-500 border border-[#FAC02E]/20">
+<div class="flex items-center justify-between border-b border-[#847F90]/20 pb-2 mb-3">
+<span class="font-label-caps text-[10px] text-[#FAC02E] tracking-widest">KREZ PRO v2.1.0</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-[#847F90] text-xs">settings</span>
+<span class="material-symbols-outlined text-[#847F90] text-xs">menu</span>
+</div>
+</div>
+<div class="space-y-4">
+<!-- TRANSFORM -->
+<div>
+<div class="text-[9px] font-bold text-[#847F90] uppercase tracking-tighter mb-1.5 opacity-60">Transform</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">FRZ</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">FITH</button>
+<button class="h-7 bg-surface-variant/50 border border-[#FAC02E]/40 rounded-sm flex items-center justify-center text-[9px] font-mono text-[#FAC02E] shadow-[0_0_8px_rgba(250,192,46,0.1)]">MIR</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ORZ</button>
+</div>
+</div>
+<!-- LAYERS -->
+<div>
+<div class="text-[9px] font-bold text-[#847F90] uppercase tracking-tighter mb-1.5 opacity-60">Layers</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">SOL</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ADJ</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">NUL</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">CAM</button>
+</div>
+</div>
+<!-- TIMELINE -->
+<div>
+<div class="text-[9px] font-bold text-[#847F90] uppercase tracking-tighter mb-1.5 opacity-60">Timeline</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">PRE</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">UNPRE</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">SEQ</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">REV</button>
+</div>
+</div>
+<!-- EFFECTS & SHAKE -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="text-[9px] font-bold text-[#847F90] uppercase tracking-tighter mb-1.5 opacity-60">Effects</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">⌖</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">GBLR</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">MTIL</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">GFX</button>
+</div>
+</div>
+<div>
+<div class="text-[9px] font-bold text-[#847F90] uppercase tracking-tighter mb-1.5 opacity-60">Shake</div>
+<div class="grid grid-cols-1 gap-1.5">
+<button class="h-5 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[8px] font-mono text-on-surface-variant hover:text-[#FAC02E] transition-all">XSHK</button>
+<button class="h-5 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[8px] font-mono text-on-surface-variant hover:text-[#FAC02E] transition-all">YSHK</button>
+<button class="h-5 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[8px] font-mono text-on-surface-variant hover:text-[#FAC02E] transition-all">TWSHK</button>
+</div>
+</div>
+</div>
+<!-- ZOOM -->
+<div>
+<div class="text-[9px] font-bold text-[#847F90] uppercase tracking-tighter mb-1.5 opacity-60">Zoom</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ZIN</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ZOUT</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ZIO</button>
+<button class="h-7 bg-surface-variant/50 border border-white/5 rounded-sm flex items-center justify-center text-[9px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">KZIN</button>
+</div>
+</div>
+<!-- CUSTOM PRESETS -->
+<div class="pt-2 border-t border-[#847F90]/10">
+<div class="flex justify-between items-center mb-1.5">
+<div class="text-[9px] font-bold text-[#FAC02E] uppercase tracking-widest">Presets</div>
+<div class="flex gap-1">
+<button class="w-4 h-4 rounded-full bg-[#FAC02E]/10 border border-[#FAC02E]/20 flex items-center justify-center text-[10px] text-[#FAC02E]">+</button>
+<button class="w-4 h-4 rounded-full bg-[#FAC02E]/10 border border-[#FAC02E]/20 flex items-center justify-center text-[10px] text-[#FAC02E]">-</button>
+</div>
+</div>
+<div class="flex gap-2 overflow-x-hidden">
+<div class="h-4 w-full bg-surface-variant/30 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Intro Section -->
+<section class="py-16 md:py-24 px-6 md:px-container-margin bg-surface-container-lowest relative border-y border-[#847F90]/10">
+<div class="max-w-4xl mx-auto text-center space-y-4 md:space-y-6">
+<span class="section-header-accent hidden"></span>
+<h2 class="font-h2 text-3xl md:text-h2 text-on-background mb-4 md:mb-8 flex items-center justify-center gap-3">
+<span class="section-header-accent block"></span> What Is KREZ PRO?
+                </h2>
+<p class="font-body-lg text-base md:text-body-lg text-on-surface-variant leading-relaxed">
+                    KREZ PRO is a dockable After Effects ScriptUI panel that replaces repetitive menu-digging with instant one-click tools. Built for speed, precision, and creative flow. Compatible with Mac and Windows. Works as a docked panel inside After Effects or as a floating window.
+                </p>
+</div>
+</section>
+<!-- Static Features Grid -->
+<section class="py-16 md:py-24 px-6 md:px-container-margin max-w-[1440px] mx-auto z-20 relative" id="features">
+<div class="mb-12 md:mb-16 text-center">
+<h2 class="font-h2 text-3xl md:text-h2 flex justify-center items-center text-on-background">
+<span class="section-header-accent"></span> Tool Arsenal
+        </h2>
+<p class="text-on-surface-variant mt-4 max-w-2xl mx-auto text-sm md:text-base">Explore the complete dockable toolkit for motion design.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+<!-- Transform -->
+<div class="glass-panel p-6 md:p-8 rounded-lg flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#FAC02E]/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<button class="absolute top-4 right-4 z-20 w-6 h-6 flex items-center justify-center rounded-full border border-[#FAC02E] text-[#FAC02E] hover:bg-[#FAC02E]/10 transition-colors" onclick="this.parentElement.querySelector('.description-content').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-sm">info</span>
+</button>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">transform</span>
+<h3 class="font-h2 text-xl text-on-background uppercase tracking-wider">Transform</h3>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="grid grid-cols-4 gap-2">
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">FRZ</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">FITH</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">MIR</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ORZ</button>
+</div>
+<div class="description-content hidden pt-4 border-t border-[#FAC02E]/10 animate-fade-in">
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-[#FAC02E] font-bold">FRZ:</strong> Instantly freezes selected layers.<br/>
+<strong class="text-[#FAC02E] font-bold">FITH:</strong> Scales to comp height.<br/>
+<strong class="text-[#FAC02E] font-bold">MIR:</strong> Mirrors across Y-axis.<br/>
+<strong class="text-[#FAC02E] font-bold">ORZ:</strong> Auto-orients to path.
+        </p>
+</div>
+</div></div>
+<!-- Layers -->
+<div class="glass-panel p-6 md:p-8 rounded-lg flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#FAC02E]/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<button class="absolute top-4 right-4 z-20 w-6 h-6 flex items-center justify-center rounded-full border border-[#FAC02E] text-[#FAC02E] hover:bg-[#FAC02E]/10 transition-colors" onclick="this.parentElement.querySelector('.description-content').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-sm">info</span>
+</button>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">layers</span>
+<h3 class="font-h2 text-xl text-on-background uppercase tracking-wider">Layers</h3>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="grid grid-cols-4 gap-2">
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">SOL</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ADJ</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">NUL</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">CAM</button>
+</div>
+<div class="description-content hidden pt-4 border-t border-[#FAC02E]/10">
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-[#FAC02E] font-bold">SOL:</strong> Comp-sized solid.<br/>
+<strong class="text-[#FAC02E] font-bold">ADJ:</strong> Adjustment layer.<br/>
+<strong class="text-[#FAC02E] font-bold">NUL:</strong> Centered Null object.<br/>
+<strong class="text-[#FAC02E] font-bold">CAM:</strong> 2-node camera setup.
+        </p>
+</div>
+</div></div>
+<!-- Timeline -->
+<div class="glass-panel p-6 md:p-8 rounded-lg flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#FAC02E]/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<button class="absolute top-4 right-4 z-20 w-6 h-6 flex items-center justify-center rounded-full border border-[#FAC02E] text-[#FAC02E] hover:bg-[#FAC02E]/10 transition-colors" onclick="this.parentElement.querySelector('.description-content').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-sm">info</span>
+</button>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">timeline</span>
+<h3 class="font-h2 text-xl text-on-background uppercase tracking-wider">Timeline</h3>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="grid grid-cols-4 gap-2">
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">PRE</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">UNPRE</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">SEQ</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">REV</button>
+</div>
+<div class="description-content hidden pt-4 border-t border-[#FAC02E]/10">
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-[#FAC02E] font-bold">PRE:</strong> Pre-compose layers.<br/>
+<strong class="text-[#FAC02E] font-bold">UNPRE:</strong> Extract from precomp.<br/>
+<strong class="text-[#FAC02E] font-bold">SEQ:</strong> Sequence layers.<br/>
+<strong class="text-[#FAC02E] font-bold">REV:</strong> Reverse playback.
+        </p>
+</div>
+</div></div>
+<!-- Effects -->
+<div class="glass-panel p-6 md:p-8 rounded-lg flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#FAC02E]/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<button class="absolute top-4 right-4 z-20 w-6 h-6 flex items-center justify-center rounded-full border border-[#FAC02E] text-[#FAC02E] hover:bg-[#FAC02E]/10 transition-colors" onclick="this.parentElement.querySelector('.description-content').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-sm">info</span>
+</button>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">blur_on</span>
+<h3 class="font-h2 text-xl text-on-background uppercase tracking-wider">Effects</h3>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="grid grid-cols-4 gap-2">
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all text-sm font-bold">⌖</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">GBLR</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">MTIL</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">GFX</button>
+</div>
+<div class="description-content hidden pt-4 border-t border-[#FAC02E]/10">
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-[#FAC02E] font-bold">⌖:</strong> Center anchor point.<br/>
+<strong class="text-[#FAC02E] font-bold">GBLR:</strong> Expression-linked Blur.<br/>
+<strong class="text-[#FAC02E] font-bold">MTIL:</strong> Auto-mirror Motion Tile.<br/>
+<strong class="text-[#FAC02E] font-bold">GFX:</strong> Style glow stack.
+        </p>
+</div>
+</div></div>
+<!-- Shake -->
+<div class="glass-panel p-6 md:p-8 rounded-lg flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#FAC02E]/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<button class="absolute top-4 right-4 z-20 w-6 h-6 flex items-center justify-center rounded-full border border-[#FAC02E] text-[#FAC02E] hover:bg-[#FAC02E]/10 transition-colors" onclick="this.parentElement.querySelector('.description-content').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-sm">info</span>
+</button>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">vibration</span>
+<h3 class="font-h2 text-xl text-on-background uppercase tracking-wider">Shake</h3>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="grid grid-cols-3 gap-2">
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">XSHK</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">YSHK</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">TWSHK</button>
+</div>
+<div class="description-content hidden pt-4 border-t border-[#FAC02E]/10">
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-[#FAC02E] font-bold">XSHK:</strong> Procedural X-shake.<br/>
+<strong class="text-[#FAC02E] font-bold">YSHK:</strong> Procedural Y-shake.<br/>
+<strong class="text-[#FAC02E] font-bold">TWSHK:</strong> Pro camera twitch.
+        </p>
+</div>
+</div></div>
+<!-- Zoom -->
+<div class="glass-panel p-6 md:p-8 rounded-lg flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#FAC02E]/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<button class="absolute top-4 right-4 z-20 w-6 h-6 flex items-center justify-center rounded-full border border-[#FAC02E] text-[#FAC02E] hover:bg-[#FAC02E]/10 transition-colors" onclick="this.parentElement.querySelector('.description-content').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-sm">info</span>
+</button>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">zoom_in</span>
+<h3 class="font-h2 text-xl text-on-background uppercase tracking-wider">Zoom</h3>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="grid grid-cols-4 gap-2">
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ZIN</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ZOUT</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">ZIO</button>
+<button class="h-9 bg-surface-variant/30 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono text-on-surface-variant hover:text-[#FAC02E] hover:border-[#FAC02E]/30 transition-all">KZIN</button>
+</div>
+<div class="description-content hidden pt-4 border-t border-[#FAC02E]/10">
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-[#FAC02E] font-bold">ZIN:</strong> Smooth zoom-in.<br/>
+<strong class="text-[#FAC02E] font-bold">ZOUT:</strong> Smooth zoom-out.<br/>
+<strong class="text-[#FAC02E] font-bold">ZIO:</strong> Continuous punch-in/out.<br/>
+<strong class="text-[#FAC02E] font-bold">KZIN:</strong> Motion blur zoom.
+        </p>
+</div>
+</div></div>
+<!-- Presets -->
+<div class="glass-panel p-6 md:p-8 rounded-lg flex flex-col h-full relative overflow-hidden group lg:col-span-2"><button class="absolute top-4 right-4 z-20 w-6 h-6 flex items-center justify-center rounded-full border border-[#FAC02E] text-[#FAC02E] hover:bg-[#FAC02E]/10 transition-colors" onclick="this.parentElement.querySelector('.description-content').classList.toggle('hidden')"><span class="material-symbols-outlined text-sm">info</span></button>
+<div class="absolute top-0 right-0 w-48 h-48 bg-[#FAC02E]/5 rounded-bl-full -mr-12 -mt-12 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">library_add</span>
+<h3 class="font-h2 text-xl text-on-background uppercase tracking-wider">Custom Presets</h3>
+</div>
+<div class="space-y-4 relative z-10 flex-grow flex items-center">
+<p class="text-sm text-on-surface-variant leading-relaxed md:text-base description-content hidden pt-4 border-t border-[#FAC02E]/10">
+                    Easily save and trigger your own complex effects stacks with the click of a button. Manage your library via simple JSON configuration for infinite customization tailored directly to your specific post-production workflow. Build a library of tools you actually use, instantly accessible via the KREZ dock.
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-16 md:py-24 px-6 md:px-container-margin bg-surface-container-lowest border-y border-[#847F90]/10" id="how-it-works">
+<div class="max-w-[1440px] mx-auto">
+<div class="mb-12 md:mb-16 text-center">
+<h2 class="font-h2 text-3xl md:text-h2 flex justify-center items-center text-on-background">
+<span class="section-header-accent"></span> Deployment
+                    </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto">
+<!-- Step 1 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-0 text-[#FAC02E] font-h1 opacity-20 leading-none">01</div>
+<div class="mb-4">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">download</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background mb-2 text-sm uppercase tracking-wider">Download File</h3>
+<p class="text-on-surface-variant text-sm">Acquire the lightweight .jsx execution file.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-0 text-[#FAC02E] font-h1 opacity-20 leading-none">02</div>
+<div class="mb-4">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">folder_zip</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background mb-2 text-sm uppercase tracking-wider">Install Script</h3>
+<p class="text-on-surface-variant text-sm">Drop directly into your local AE ScriptsUI folder.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-0 text-[#FAC02E] font-h1 opacity-20 leading-none">03</div>
+<div class="mb-4">
+<span class="material-symbols-outlined text-[#FAC02E] text-3xl">dock</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background mb-2 text-sm uppercase tracking-wider">Dock Panel</h3>
+<p class="text-on-surface-variant text-sm">Launch AE, open via Window menu, and dock into your workspace.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Why KREZ PRO -->
+<section class="py-16 md:py-32 px-6 md:px-container-margin max-w-[1440px] mx-auto" id="why-krez">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+<div class="lg:col-span-1">
+<h2 class="font-h2 text-3xl md:text-h2 flex items-center text-on-background mb-4 md:mb-6">
+<span class="section-header-accent"></span> Why KREZ?
+                    </h2>
+<p class="text-on-surface-variant text-sm md:text-base leading-relaxed mb-8">
+                        Designed strictly for utility, stripping away visual noise to focus entirely on execution speed.
+                    </p>
+</div>
+<div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="border-l border-[#847F90]/20 pl-6">
+<h4 class="font-h3 text-h3 text-on-background text-sm uppercase tracking-widest mb-2 text-[#FAC02E]">Embedded Presets</h4>
+<p class="text-xs text-on-surface-variant">Core effects hardcoded for instant access without external dependencies.</p>
+</div>
+<div class="border-l border-[#847F90]/20 pl-6">
+<h4 class="font-h3 text-h3 text-on-background text-sm uppercase tracking-widest mb-2 text-[#FAC02E]">Responsive Panel</h4>
+<p class="text-xs text-on-surface-variant">Fluid grid architecture adapts instantly to any workspace dimension.</p>
+</div>
+<div class="border-l border-[#847F90]/20 pl-6">
+<h4 class="font-h3 text-h3 text-on-background text-sm uppercase tracking-widest mb-2 text-[#FAC02E]">Full Undo Support</h4>
+<p class="text-xs text-on-surface-variant">Native integration ensures every action respects AE's undo stack.</p>
+</div>
+<div class="border-l border-[#847F90]/20 pl-6">
+<h4 class="font-h3 text-h3 text-on-background text-sm uppercase tracking-widest mb-2 text-[#FAC02E]">Lightweight Engine</h4>
+<p class="text-xs text-on-surface-variant">Zero bloat. Millisecond execution times without lagging the host app.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 md:py-32 px-6 md:px-container-margin text-center relative overflow-hidden bg-surface-container-lowest">
+<!-- Glow effect -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[200px] bg-primary-container/5 blur-[80px] md:blur-[100px] rounded-full pointer-events-none"></div>
+<div class="relative z-10 space-y-6 md:space-y-8">
+<h2 class="font-h1 text-3xl md:text-h1 text-on-background m-0">Download KREZ PRO v2.1.0</h2>
+<p class="font-label-caps text-[10px] md:text-label-caps text-on-surface-variant tracking-widest uppercase">Single .jsx file, no dependencies</p>
+<div class="pt-6 md:pt-8"><a class="btn-gold bg-transparent text-[#FAC02E] font-label-caps text-label-caps px-8 md:px-12 py-4 md:py-5 uppercase tracking-widest inline-block text-center" href="https://drive.google.com/file/d/19TM4_GVlZlwLpHta-jI2qcp8LPefHtKH/view?usp=drivesdk" rel="noopener noreferrer" target="_blank">Download Now</a></div></div></section></main></body></html>
